@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat Finder</title>
+    <style>
+      /* __INLINE_CSS__ */
+    </style>
+  </head>
+  <body>
+    <div id="app" class="cf-shell">
+      <header class="cf-header">
+        <div class="cf-search-row">
+          <div class="cf-input-wrap" id="inputWrap">
+            <svg class="cf-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.8" />
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input
+              id="searchInput"
+              class="cf-input"
+              type="text"
+              placeholder="搜索聊天记录… (Enter 下一条 / Shift+Enter 上一条)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="clearBtn" class="cf-icon-btn cf-clear-btn hidden" title="清空 (Esc)" type="button">
+              ✕
+            </button>
+            <span id="matchCounter" class="cf-counter"></span>
+            <div class="cf-divider"></div>
+            <button id="caseBtn" class="cf-toggle-btn" title="区分大小写 (Aa)" type="button">Aa</button>
+            <button id="regexBtn" class="cf-toggle-btn" title="使用正则表达式 (.*)" type="button">.*</button>
+          </div>
+          <div class="cf-nav-group">
+            <button id="prevBtn" class="cf-nav-btn" title="上一条匹配 (Shift+Enter)" type="button" disabled>↑</button>
+            <button id="nextBtn" class="cf-nav-btn" title="下一条匹配 (Enter)" type="button" disabled>↓</button>
+            <button id="refreshBtn" class="cf-nav-btn" title="刷新会话记录" type="button">↻</button>
+          </div>
+        </div>
+
+        <div class="cf-toolbar">
+          <div class="cf-scope-group">
+            <div class="cf-segmented" role="tablist">
+              <button id="scopeCurrentBtn" class="cf-seg-btn active" type="button">当前会话</button>
+              <button id="scopeAllBtn" class="cf-seg-btn" type="button">全部会话</button>
+            </div>
+            <select id="sessionSelect" class="cf-select" title="切换会话"></select>
+          </div>
+
+          <div class="cf-filter-group">
+            <button class="cf-chip active" data-role="user" type="button">用户</button>
+            <button class="cf-chip active" data-role="assistant" type="button">助手</button>
+            <button class="cf-chip" data-role="thinking" type="button">思考</button>
+            <button class="cf-chip" data-role="tool" type="button">工具</button>
+            <label id="onlyMatchesLabel" class="cf-checkbox-label" title="只显示包含关键词的消息">
+              <input id="onlyMatchesChk" type="checkbox" />
+              <span>仅看命中</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="cf-banner hidden"></div>
+      </header>
+
+      <main id="resultsPane" class="cf-main">
+        <div class="cf-empty">正在加载会话记录…</div>
+      </main>
+    </div>
+
+    <script>
+      /* __INLINE_JS__ */
+    </script>
+  </body>
+</html>

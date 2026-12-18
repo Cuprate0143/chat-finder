@@ -1,0 +1,12 @@
+{
+  "name": "chat-finder",
+  "displayName": "Chat Finder",
+  "version": "1.0.0",
+  "description": "在当前会话或全部历史会话中像 Ctrl+F 一样实时搜索聊天记录，支持关键词高亮、上下跳转、正则/大小写匹配、角色过滤与引用到对话。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Chat Finder 搜索当前会话的聊天记录",
+    "在之前的聊天记录里搜索关键词",
+    "跨所有历史会话查找之前讨论过的内容"
+  ]
+}

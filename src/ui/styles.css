@@ -1,0 +1,521 @@
+:root {
+  --cf-bg: var(--color-background-primary, #ffffff);
+  --cf-bg-sec: var(--color-background-secondary, #f6f7f9);
+  --cf-bg-ter: var(--color-background-tertiary, #eceef2);
+  --cf-text: var(--color-text-primary, #1f2328);
+  --cf-text-sec: var(--color-text-secondary, #57606a);
+  --cf-text-ter: var(--color-text-tertiary, #8c959f);
+  --cf-border: var(--color-border-primary, rgba(128, 128, 128, 0.22));
+  --cf-border-sec: var(--color-border-secondary, rgba(128, 128, 128, 0.14));
+  --cf-accent: var(--color-ring-primary, #3b82f6);
+  --cf-danger: var(--color-text-danger, #dc2626);
+  --cf-mark-bg: rgba(250, 204, 21, 0.36);
+  --cf-mark-active-bg: #f59e0b;
+  --cf-mark-active-text: #111827;
+  --cf-font: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif);
+}
+
+[data-theme='dark'] {
+  --cf-bg: var(--color-background-primary, #14161a);
+  --cf-bg-sec: var(--color-background-secondary, #1c1f26);
+  --cf-bg-ter: var(--color-background-tertiary, #262a34);
+  --cf-text: var(--color-text-primary, #e6edf3);
+  --cf-text-sec: var(--color-text-secondary, #9da7b3);
+  --cf-text-ter: var(--color-text-tertiary, #6e7681);
+  --cf-border: var(--color-border-primary, rgba(255, 255, 255, 0.14));
+  --cf-border-sec: var(--color-border-secondary, rgba(255, 255, 255, 0.08));
+  --cf-mark-bg: rgba(250, 204, 21, 0.28);
+  --cf-mark-active-bg: #f59e0b;
+  --cf-mark-active-text: #111827;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--cf-bg);
+  color: var(--cf-text);
+  font-family: var(--cf-font);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.cf-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+}
+
+.cf-header {
+  flex: 0 0 auto;
+  padding: 10px 12px 8px;
+  background: var(--cf-bg-sec);
+  border-bottom: 1px solid var(--cf-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cf-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cf-input-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 9px;
+  background: var(--cf-bg);
+  border: 1px solid var(--cf-border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cf-input-wrap:focus-within {
+  border-color: var(--cf-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cf-accent) 22%, transparent);
+}
+
+.cf-input-wrap.has-error {
+  border-color: var(--cf-danger);
+}
+
+.cf-search-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--cf-text-ter);
+  flex: 0 0 auto;
+}
+
+.cf-input {
+  flex: 1;
+  min-width: 60px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cf-text);
+  font-size: 13px;
+  font-family: inherit;
+  padding: 2px 4px;
+}
+
+.cf-input::placeholder {
+  color: var(--cf-text-ter);
+}
+
+.cf-counter {
+  font-size: 11px;
+  color: var(--cf-text-sec);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.cf-counter.no-hit {
+  color: var(--cf-danger);
+}
+
+.cf-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--cf-border);
+  margin: 0 2px;
+}
+
+.cf-icon-btn,
+.cf-toggle-btn,
+.cf-nav-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cf-text-sec);
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.cf-clear-btn {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+}
+
+.cf-toggle-btn {
+  height: 22px;
+  min-width: 24px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cf-toggle-btn:hover,
+.cf-icon-btn:hover {
+  background: var(--cf-bg-ter);
+  color: var(--cf-text);
+}
+
+.cf-toggle-btn.active {
+  background: color-mix(in srgb, var(--cf-accent) 18%, transparent);
+  color: var(--cf-accent);
+  border-color: color-mix(in srgb, var(--cf-accent) 45%, transparent);
+}
+
+.cf-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.cf-nav-btn {
+  width: 28px;
+  height: 28px;
+  background: var(--cf-bg);
+  border: 1px solid var(--cf-border);
+  font-size: 13px;
+}
+
+.cf-nav-btn:hover:not(:disabled) {
+  background: var(--cf-bg-ter);
+  color: var(--cf-text);
+}
+
+.cf-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cf-scope-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.cf-segmented {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--cf-bg-ter);
+  border-radius: 7px;
+  flex: 0 0 auto;
+}
+
+.cf-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--cf-text-sec);
+  font-size: 12px;
+  font-family: inherit;
+  padding: 3px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cf-seg-btn.active {
+  background: var(--cf-bg);
+  color: var(--cf-text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.cf-select {
+  flex: 1;
+  min-width: 110px;
+  max-width: 280px;
+  height: 26px;
+  padding: 0 8px;
+  background: var(--cf-bg);
+  color: var(--cf-text);
+  border: 1px solid var(--cf-border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  text-overflow: ellipsis;
+}
+
+.cf-filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cf-chip {
+  height: 23px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--cf-border);
+  background: var(--cf-bg);
+  color: var(--cf-text-sec);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.cf-chip:hover {
+  border-color: var(--cf-accent);
+  color: var(--cf-text);
+}
+
+.cf-chip.active {
+  background: color-mix(in srgb, var(--cf-accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--cf-accent) 50%, transparent);
+  color: var(--cf-accent);
+  font-weight: 600;
+}
+
+.cf-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--cf-text-sec);
+  cursor: pointer;
+  margin-left: 4px;
+  user-select: none;
+}
+
+.cf-banner {
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--cf-bg-ter);
+  color: var(--cf-text-sec);
+}
+
+.cf-banner.error {
+  background: color-mix(in srgb, var(--cf-danger) 12%, transparent);
+  color: var(--cf-danger);
+}
+
+.cf-main {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cf-empty {
+  margin: 48px auto;
+  text-align: center;
+  color: var(--cf-text-sec);
+  max-width: 340px;
+  line-height: 1.7;
+}
+
+.cf-card {
+  background: var(--cf-bg-sec);
+  border: 1px solid var(--cf-border-sec);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.cf-card.role-user {
+  border-left: 3px solid #3b82f6;
+}
+
+.cf-card.role-assistant {
+  border-left: 3px solid #10b981;
+}
+
+.cf-card.role-thinking {
+  border-left: 3px solid #a855f7;
+}
+
+.cf-card.role-tool {
+  border-left: 3px solid #f59e0b;
+}
+
+.cf-card.has-active-match {
+  border-color: var(--cf-mark-active-bg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cf-mark-active-bg) 45%, transparent);
+}
+
+.cf-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--cf-border-sec);
+  background: color-mix(in srgb, var(--cf-bg) 55%, var(--cf-bg-sec));
+}
+
+.cf-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.cf-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.cf-badge.role-user {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+.cf-badge.role-assistant {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.cf-badge.role-thinking {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+.cf-badge.role-tool {
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+}
+
+.cf-meta-text {
+  font-size: 11px;
+  color: var(--cf-text-ter);
+  white-space: nowrap;
+}
+
+.cf-hit-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--cf-mark-bg);
+  color: var(--cf-text);
+}
+
+.cf-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.cf-action-btn {
+  border: 1px solid var(--cf-border);
+  background: var(--cf-bg);
+  color: var(--cf-text-sec);
+  border-radius: 5px;
+  font-size: 11px;
+  font-family: inherit;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.cf-action-btn:hover {
+  border-color: var(--cf-accent);
+  color: var(--cf-accent);
+}
+
+.cf-card-body {
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cf-card.role-tool .cf-card-body,
+.cf-card.role-thinking .cf-card-body {
+  font-size: 12px;
+  color: var(--cf-text-sec);
+}
+
+.cf-mark {
+  background: var(--cf-mark-bg);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.cf-mark.active {
+  background: var(--cf-mark-active-bg);
+  color: var(--cf-mark-active-text);
+  font-weight: 600;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cf-mark-active-bg) 45%, transparent);
+}
+
+/* 全部会话搜索结果卡片 */
+.cf-global-card {
+  background: var(--cf-bg-sec);
+  border: 1px solid var(--cf-border-sec);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.14s ease, transform 0.1s ease;
+}
+
+.cf-global-card:hover {
+  border-color: var(--cf-accent);
+}
+
+.cf-global-card.active {
+  border-color: var(--cf-mark-active-bg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cf-mark-active-bg) 45%, transparent);
+}
+
+.cf-global-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cf-global-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--cf-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cf-global-snippet {
+  font-size: 12.5px;
+  color: var(--cf-text-sec);
+  line-height: 1.55;
+  word-break: break-word;
+}
